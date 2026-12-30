@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="ru" prefix="og: https://ogp.me/ns#">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- При необходимости дублировать политику HTTP-заголовком (включая frame-ancestors 'none') -->
+  <meta
+    http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';"
+  >
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+
+  <title>Программирование микроконтроллеров и систем управления — Владимир Гордеев</title>
+  <link rel="canonical" href="https://vladimir-gordeev.ru/">
+  <meta
+    name="description"
+    content="Инженер-разработчик: встроенное ПО для ESP32 и STM32, программы для Arduino-совместимых плат, программирование ПЛК, нейросети на PyTorch и TinyML, Android-приложения, локальные панели и проектирование корпусов."
+  >
+  <meta name="author" content="Владимир Гордеев">
+
+  <meta property="og:site_name" content="Владимир Гордеев — инженер-разработчик">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://vladimir-gordeev.ru/">
+  <meta property="og:title" content="Программирование микроконтроллеров и систем управления — Владимир Гордеев">
+  <meta
+    property="og:description"
+    content="Встроенное ПО для ESP32 и STM32, программы для Arduino-совместимых плат, ПЛК, обучение нейросетей на PyTorch и их адаптация для микроконтроллеров, Android-приложения и локальные панели управления."
+  >
+  <meta property="og:image" content="https://vladimir-gordeev.ru/assets/img/workshop-bench.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Иллюстрация рабочего стенда: отладочная плата ESP32 с измерительными щупами и ноутбуком">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Программирование микроконтроллеров и систем управления — Владимир Гордеев">
+  <meta
+    name="twitter:description"
+    content="Встроенное ПО для ESP32 и STM32, программы для Arduino-совместимых плат, программирование ПЛК, нейросети на PyTorch и TinyML, Android-приложения и локальные панели на Python и Flask."
+  >
+  <meta name="twitter:image" content="https://vladimir-gordeev.ru/assets/img/workshop-bench.webp">
+  <meta name="twitter:image:alt" content="Иллюстрация рабочего стенда: отладочная плата ESP32 с измерительными щупами и ноутбуком">
+
+  <meta name="theme-color" content="#0d0c0a">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/assets/favicons/favicon.svg" type="image/svg+xml">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicons/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicons/apple-touch-icon.png">
+  <link rel="manifest" href="/assets/favicons/site.webmanifest">
+
+  <link rel="preload" as="image" href="/assets/img/workshop-bench.webp" type="image/webp" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/main.css">
+  <script defer src="/assets/js/site.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://vladimir-gordeev.ru/#website",
+        "url": "https://vladimir-gordeev.ru/",
+        "name": "Владимир Гордеев — инженер-разработчик",
+        "description": "Инженер-разработчик: встроенное ПО для ESP32 и STM32, программы для Arduino-совместимых плат, программирование ПЛК, нейросети на PyTorch и TinyML, Android-приложения, локальные панели и проектирование корпусов.",
+        "inLanguage": "ru-RU",
+        "publisher": {
+          "@id": "https://vladimir-gordeev.ru/#person"
+        }
+      },
+      {
+        "@type": "ImageObject",
+        "@id": "https://vladimir-gordeev.ru/#hero-image",
+        "url": "https://vladimir-gordeev.ru/assets/img/workshop-bench.webp",
+        "width": 1280,
+        "height": 720,
+        "caption": "Иллюстрация рабочего стенда: отладочная плата ESP32 с измерительными щупами и ноутбуком"
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://vladimir-gordeev.ru/#webpage",
+        "url": "https://vladimir-gordeev.ru/",
+        "name": "Программирование микроконтроллеров и систем управления — Владимир Гордеев",
+        "description": "Инженер-разработчик: встроенное ПО для ESP32 и STM32, программы для Arduino-совместимых плат, программирование ПЛК, нейросети на PyTorch и TinyML, Android-приложения, локальные панели и проектирование корпусов.",
+        "isPartOf": {
+          "@id": "https://vladimir-gordeev.ru/#website"
+        },
+        "about": {
+          "@id": "https://vladimir-gordeev.ru/#service"
+        },
+        "mainEntity": {
+          "@id": "https://vladimir-gordeev.ru/#person"
+        },
+        "primaryImageOfPage": {
+          "@id": "https://vladimir-gordeev.ru/#hero-image"
+        },
+        "dateModified": "2026-12-29",
+        "inLanguage": "ru-RU"
+      },
+      {
+        "@type": "Person",
+        "@id": "https://vladimir-gordeev.ru/#person",
+        "name": "Владимир Гордеев",
+        "additionalName": "Сергеевич",
+        "url": "https://vladimir-gordeev.ru/",
+        "homeLocation": {
+          "@type": "Place",
+          "name": "Иваново, Россия"
+        },
+        "jobTitle": "Инженер-разработчик систем управления и встроенного ПО",
+        "description": "Разрабатываю встроенное программное обеспечение для ESP32 и STM32, пишу программы для Arduino-совместимых плат. Программирую ПЛК, работаю с датчиками и исполнительными механизмами. Для анализа звука, вибраций, телеметрии и других данных обучаю нейросети на PyTorch и адаптирую их для работы непосредственно на микроконтроллерах с учётом ограничений аппаратной платформы. Разрабатываю Android-приложения на Kotlin и локальные панели на Python и Flask для настройки, управления и диагностики устройств. Также проектирую конструкции и 3D-модели корпусов для электронных устройств, предназначенные для изготовления из листового металла или методом 3D-печати.",
+        "sameAs": [
+          "https://t.me/LoftCreator"
+        ],
+        "knowsAbout": [
+          "Системы управления",
+          "Встроенное ПО",
+          "ESP32",
+          "STM32",
+          "Arduino-совместимые платформы",
+          "C",
+          "C++",
+          "ESP-IDF",
+          "STM32Cube HAL",
+          "FreeRTOS",
+          "I2C",
+          "SPI",
+          "UART",
+          "RS-485",
+          "CAN",
+          "ПЛК",
+          "Modbus RTU",
+          "Modbus TCP",
+          "Wi-Fi",
+          "Bluetooth LE",
+          "MQTT",
+          "PyTorch",
+          "ONNX",
+          "TinyML",
+          "TensorFlow Lite Micro",
+          "Моделирование корпусов",
+          "Корпуса из листового металла",
+          "Моделирование для 3D-печати",
+          "Android (Kotlin)",
+          "Python",
+          "Flask",
+          "Парсинг данных",
+          "HTML",
+          "CSS",
+          "JavaScript"
+        ]
+      },
+      {
+        "@type": "Service",
+        "@id": "https://vladimir-gordeev.ru/#service",
+        "name": "Разработка систем управления, встроенного ПО, нейросетевых решений и моделей корпусов",
+        "provider": {
+          "@id": "https://vladimir-gordeev.ru/#person"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "Россия"
+        },
+        "serviceType": [
+          "Встроенное ПО и микроконтроллеры",
+          "ПЛК и Modbus",
+          "Обучение нейросетей и TinyML",
+          "Моделирование корпусов",
+          "Android-приложения на Kotlin",
+          "Локальные панели на Python и Flask",
+          "Парсеры открытых данных",
+          "Сайты, расчётные инструменты и автономные каталоги"
+        ],
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Направления работы",
+          "itemListElement": [
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Встроенное ПО и микроконтроллеры",
+                "url": "https://vladimir-gordeev.ru/#scope-mcu",
+                "description": "Встроенное программное обеспечение для ESP32 и STM32 разрабатываю на C и C++ с использованием ESP-IDF, STM32Cube HAL и FreeRTOS. Для простых задач и быстрых макетов использую Arduino-совместимые платы. Работаю с периферийными интерфейсами I2C, SPI и UART, промышленным физическим уровнем RS-485 и шиной CAN. Сетевой и беспроводной обмен строю через Wi-Fi, BLE и прикладной протокол MQTT, включая логику состояний и восстановление после ошибок связи."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "ПЛК и Modbus",
+                "url": "https://vladimir-gordeev.ru/#scope-plc",
+                "description": "Программирую промышленные логические контроллеры (ПЛК) и связываю модули ввода-вывода по протоколам Modbus RTU (поверх RS-485) и Modbus TCP (поверх TCP/IP) для климатических, инженерных и производственных узлов."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Обучение нейросетей и TinyML",
+                "url": "https://vladimir-gordeev.ru/#scope-ai",
+                "description": "Обучаю нейросети на PyTorch для анализа звука, вибраций, телеметрии и других данных. Для ПК и одноплатных компьютеров при необходимости экспортирую модели в формат ONNX для запуска в совместимой среде исполнения. При переносе на микроконтроллеры проверяю поддерживаемые операции, объём весов, требования к рабочей памяти и задержку инференса; адаптирую и квантизую модель для TensorFlow Lite Micro, затем проверяю её работу на целевой плате."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Моделирование корпусов",
+                "url": "https://vladimir-gordeev.ru/#scope-enclosures",
+                "description": "Моделирую корпуса из листового металла и детали под 3D-печать для электронных узлов. Учитываю посадочные размеры и допуски, размещение плат, датчиков, разъёмов и кабелей, крепёж, доступ к обслуживанию, отвод тепла (где он требуется) и технологические ограничения гибки или печати. Само производство и разводку печатных плат не выполняю, на выходе передаю модель корпуса."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Android-приложения на Kotlin",
+                "url": "https://vladimir-gordeev.ru/#scope-android",
+                "description": "Делаю нативные Android-приложения на Kotlin для работы с оборудованием: подключение по Bluetooth LE или Wi-Fi, отображение показаний датчиков, отправка команд, изменение параметров контроллеров, экраны настройки и диагностики."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Локальные панели на Python и Flask",
+                "url": "https://vladimir-gordeev.ru/#scope-flask",
+                "description": "Разрабатываю прикладные веб-приложения на Python и Flask для мониторинга оборудования, конфигурирования, журналирования и диагностики. Если публичный хостинг не нужен, панель запускается прямо на компьютере или внутри локальной сети и сводит в одном окне несколько устройств."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Парсеры открытых данных",
+                "url": "https://vladimir-gordeev.ru/#scope-parsers",
+                "description": "Пишу скрипты на Python для регулярного сбора, разбора и сохранения открытых данных в удобном для работы формате."
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Сайты, расчётные инструменты и автономные каталоги",
+                "url": "https://vladimir-gordeev.ru/#scope-web",
+                "description": "Отдельно делаю статические сайты, калькуляторы, подборщики, конфигураторы и автономные каталоги продукции на чистом HTML, CSS и JavaScript без тяжёлых фреймворков. Структуру и Schema.org готовлю под корректное чтение поисковыми системами, показатели LCP, INP и CLS проверяю после сборки."
+              }
+            }
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://vladimir-gordeev.ru/#faqpage",
+        "isPartOf": {
+          "@id": "https://vladimir-gordeev.ru/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Можно ли обратиться без готового технического задания?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Да. Опишите задачу, имеющееся оборудование и ожидаемый результат: я помогу разобрать систему на узлы, согласовать интерфейсы и определить порядок проверки на стенде."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Обязательно ли заказывать систему целиком, или можно отдать один узел?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Можно поручить отдельную задачу: встроенное ПО для ESP32 или STM32, программу для ПЛК по Modbus, модель корпуса, Android-клиент на Kotlin, локальную панель на Flask, парсер или статический сайт."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Вы занимаетесь изготовлением корпусов или разводкой печатных плат?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Нет. Я разрабатываю встроенное ПО, программную часть и модели корпусов из листового металла и под 3D-печать. Разводку и изготовление плат, лазерную резку, гибку и 3D-печать выполняет заказчик или выбранный им подрядчик."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#top">Перейти к содержимому</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand-mark" href="/" aria-current="page" aria-label="Владимир Гордеев, на главную">
+        <span class="brand-name">Владимир Гордеев</span>
+      </a>
+
+      <nav class="navlinks" aria-label="Основная навигация">
+        <a href="#engineering">Направления</a>
+        <a href="#process">Процесс</a>
+        <a href="#projects">Детектор храпа</a>
+        <a href="#software">ПО и Web</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-cta" href="https://t.me/LoftCreator" target="_blank" rel="noopener noreferrer">
+          <span>Telegram</span>
+          <svg class="icon-inline" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M17.2 3.8L2.8 9.3L8.1 11.3L14.3 6.5L9.7 12.1L14.1 16.2L17.2 3.8Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <button
+          type="button"
+          class="nav-toggle"
+          popovertarget="mobile-nav"
+          popovertargetaction="toggle"
+          aria-controls="mobile-nav"
+          aria-expanded="false"
+        >
+          Меню
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-nav" class="mobile-popover" popover="auto" aria-label="Меню навигации">
+    <div>
+      <div class="mobile-popover-head">
+        <span class="mobile-popover-title">Навигация</span>
+        <button
+          type="button"
+          class="mobile-popover-close"
+          popovertarget="mobile-nav"
+          popovertargetaction="hide"
+        >
+          Закрыть
+        </button>
+      </div>
+      <nav aria-label="Мобильная навигация">
+        <ul class="mobile-popover-links">
+          <li><a href="/" aria-current="page">Главная</a></li>
+          <li><a href="#engineering">Направления и стек</a></li>
+          <li><a href="#architecture">Архитектура</a></li>
+          <li><a href="#process">Этапы разработки</a></li>
+          <li><a href="#projects">Детектор храпа</a></li>
+          <li><a href="#software">ПО и Web</a></li>
+          <li><a href="#approach">Условия</a></li>
+          <li><a href="#faq">Вопросы</a></li>
+          <li><a href="#contact">Контакты</a></li>
+          <li><a href="/privacy.html">Конфиденциальность</a></li>
+        </ul>
+      </nav>
+    </div>
+    <a class="mobile-popover-cta" href="https://t.me/LoftCreator" target="_blank" rel="noopener noreferrer">
+      Написать в Telegram
+    </a>
+  </div>
+
+  <main id="top" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-backdrop">
+        <img
+          src="/assets/img/workshop-bench.webp"
+          alt="Иллюстрация рабочего стенда: отладочная плата ESP32 с измерительными щупами и ноутбуком"
+          width="1280"
+          height="720"
+          fetchpriority="high"
+          decoding="sync"
+        >
+      </div>
+
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="hero-kicker">Владимир Гордеев · инженер-разработчик</p>
+          <h1 id="hero-title">Программирование микроконтроллеров и систем управления</h1>
+          <p class="hero-lead">
+            Разрабатываю встроенное программное обеспечение для ESP32 и STM32, пишу программы для Arduino-совместимых плат. Программирую ПЛК, работаю с датчиками и исполнительными механизмами. Для анализа звука, вибраций, телеметрии и других данных обучаю нейросети на PyTorch и адаптирую их для работы непосредственно на микроконтроллерах с учётом ограничений аппаратной платформы.
+          </p>
+          <p class="hero-sublead">
+            Разрабатываю Android-приложения на Kotlin и локальные панели на Python и Flask для настройки, управления и диагностики устройств. Также проектирую конструкции и 3D-модели корпусов для электронных устройств, предназначенные для изготовления из листового металла или методом 3D-печати.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn--gold" href="https://t.me/LoftCreator" target="_blank" rel="noopener noreferrer">
+              <span>Написать в Telegram</span>
+              <svg class="icon-inline" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a class="hero-secondary-link" href="#architecture">
+              <span>Архитектура</span>
+              <span class="circle-arrow" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="14" height="14" fill="none">
+                  <path d="M5 10H15M11 6L15 10L11 14" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pillars-bar" id="directions" aria-label="Основные инженерные направления">
+      <div class="wrap">
+        <ul class="pillars-grid">
+          <li class="pillar-item">
+            <a class="pillar-link" href="#scope-mcu">
+              <svg class="pillar-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                <rect x="8.5" y="8.5" width="15" height="15" rx="2.5" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.35"/>
+                <rect x="12.5" y="12.5" width="7" height="7" rx="1" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.2"/>
+                <circle cx="11" cy="11" r="0.9" fill="currentColor"/>
+                <path d="M12 4.5V8.5M16 4.5V8.5M20 4.5V8.5M12 23.5V27.5M16 23.5V27.5M20 23.5V27.5M4.5 12H8.5M4.5 16H8.5M4.5 20H8.5M23.5 12H27.5M23.5 16H27.5M23.5 20H27.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+              <div class="pillar-text">
+                <span class="pillar-title">Встроенное ПО</span>
+                <p>ESP32, STM32, Arduino</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="pillar-item">
+            <a class="pillar-link" href="#scope-plc">
+              <svg class="pillar-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                <rect x="5" y="6" width="22" height="20" rx="2.5" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.35"/>
+                <path d="M5 11.5H27M9.5 8.8H13.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/>
+                <circle cx="20.5" cy="8.8" r="1" fill="currentColor"/>
+                <circle cx="23.5" cy="8.8" r="1" fill="currentColor" fill-opacity="0.45"/>
+                <path d="M9.5 16.5H14M9.5 21H14M18 16.5H22.5M18 21H22.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                <circle cx="16" cy="16.5" r="0.85" fill="currentColor"/>
+                <circle cx="16" cy="21" r="0.85" fill="currentColor"/>
+              </svg>
+              <div class="pillar-text">
+                <span class="pillar-title">ПЛК и Modbus</span>
+                <p>RS-485, RTU и TCP</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="pillar-item">
+            <a class="pillar-link" href="#scope-ai">
+              <svg class="pillar-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                <rect x="5" y="7" width="22" height="18" rx="3" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="1.35"/>
+                <path d="M8.5 17H11L13 11L15.5 21.5L18 13.5L20 17H23.5" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M9 21.5H23" stroke="currentColor" stroke-opacity="0.35" stroke-width="1.15" stroke-linecap="round"/>
+              </svg>
+              <div class="pillar-text">
+                <span class="pillar-title">ML и TinyML</span>
+                <p>PyTorch, ONNX, TFLite Micro</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="pillar-item">
+            <a class="pillar-link" href="#scope-enclosures">
+              <svg class="pillar-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                <path d="M16 4.5L26.5 10.5V21.5L16 27.5L5.5 21.5V10.5L16 4.5Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                <path d="M5.5 10.5L16 16.5L26.5 10.5M16 16.5V27.5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                <path d="M10.5 17.5L13 19M19.5 19L22 17.5" stroke="currentColor" stroke-opacity="0.55" stroke-width="1.2" stroke-linecap="round"/>
+              </svg>
+              <div class="pillar-text">
+                <span class="pillar-title">Корпуса</span>
+                <p>Листовой металл и 3D-печать</p>
+              </div>
+            </a>
+          </li>
+
+          <li class="pillar-item pillar-item--wide-tablet">
+            <a class="pillar-link" href="#software">
+              <svg class="pillar-icon" viewBox="0 0 32 32" width="32" height="32" fill="none" aria-hidden="true">
+                <path d="M18 20H6A2 2 0 0 1 4 18V8.5A2 2 0 0 1 6 6.5H18.5A2 2 0 0 1 20.5 8.5V13.5" fill="currentColor" fill-opacity="0.09" stroke="currentColor" stroke-width="1.3"/>
+                <path d="M4 10.5H20.5M8.5 13.8L6.5 15.5L8.5 17.2M14 13.8L16 15.5L14 17.2M11.9 13L10.6 18" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
+                <rect x="18" y="13.5" width="10" height="13.5" rx="2" fill="currentColor" fill-opacity="0.12" stroke="currentColor" stroke-width="1.35"/>
+                <path d="M21.5 24H24.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+              <div class="pillar-text">
+                <span class="pillar-title">Android и Flask</span>
+                <p>Kotlin, локальные панели</p>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="engineering" aria-labelledby="engineering-title">
+      <div class="wrap split-section">
+        <div class="section-rail">
+          <div class="section-rule">
+            <span>Технологии и инструменты</span>
+          </div>
+          <h2 id="engineering-title">Что я использую в разработке</h2>
+          <p class="section-desc">
+            В работе использую ESP32 и STM32, ПЛК, C/C++, Python, ESP-IDF, STM32 HAL,
+            FreeRTOS, PyTorch, TensorFlow Lite Micro, Android (Kotlin), Flask и другие
+            инструменты. Здесь перечислены основные платформы и технологии, а не весь
+            мой рабочий стек: под конкретные задачи использую и другие библиотеки,
+            среды разработки, интерфейсы и протоколы.
+          </p>
+          <div class="rail-action">
+            <a class="btn btn--outline" href="#process">
+              <span>Как проходит разработка</span>
+              <svg class="icon-inline" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="stack-column">
+          <div class="stack-shell">
+            <ul class="stack-grid" aria-label="Стек по категориям">
+              <li class="stack-tile">
+                <svg class="tile-icon" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+                  <rect x="9.5" y="9.5" width="17" height="17" rx="2.5" fill="var(--gold)" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.35"/>
+                  <rect x="13.5" y="13.5" width="9" height="9" rx="1" fill="var(--gold)" fill-opacity="0.24" stroke="var(--gold)" stroke-width="1.2"/>
+                  <circle cx="12" cy="12" r="0.9" fill="var(--gold)"/>
+                  <path d="M14 5.5V9.5M18 5.5V9.5M22 5.5V9.5M14 26.5V30.5M18 26.5V30.5M22 26.5V30.5M5.5 14H9.5M5.5 18H9.5M5.5 22H9.5M26.5 14H30.5M26.5 18H30.5M26.5 22H30.5" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round"/>
+                </svg>
+                <span class="tile-name">ESP32 и STM32</span>
+                <span class="tile-sub">Платформы и Arduino</span>
+              </li>
+
+              <li class="stack-tile">
+                <svg class="tile-icon" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+                  <path d="M18 4L30 11V25L18 32L6 25V11L18 4Z" fill="var(--gold)" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.35" stroke-linejoin="round"/>
+                  <path d="M20.2 14.2A4.8 4.8 0 1 0 20.2 21.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M22.5 18H26.5M24.5 16V20" stroke="var(--gold)" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <span class="tile-name">C / C++</span>
+                <span class="tile-sub">Языки прошивок</span>
+              </li>
+
+              <li class="stack-tile">
+                <svg class="tile-icon" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+                  <rect x="6" y="7" width="24" height="22" rx="2.5" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.35"/>
+                  <path d="M11 13.5H25M11 18H20M11 22.5H23" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span class="tile-name">ESP-IDF, FreeRTOS</span>
+                <span class="tile-sub">STM32Cube HAL, SDK</span>
+              </li>
+
+              <li class="stack-tile">
+                <svg class="tile-icon" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+                  <rect x="6" y="7" width="24" height="22" rx="2.5" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.35"/>
+                  <path d="M6 13H30" stroke="currentColor" stroke-opacity="0.3"/>
+                  <circle cx="10" cy="10" r="1.1" fill="var(--gold)"/>
+                  <circle cx="14" cy="10" r="1.1" fill="var(--gold)" fill-opacity="0.45"/>
+                  <path d="M10.5 18.5H15.5M10.5 23H15.5M20.5 18.5H25.5M20.5 23H25.5" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+                  <circle cx="18" cy="18.5" r="0.9" fill="currentColor"/>
+                  <circle cx="18" cy="23" r="0.9" fill="currentColor"/>
+                </svg>
+                <span class="tile-name">ПЛК и шины</span>
+                <span class="tile-sub">RS-485, CAN, Modbus</span>
+              </li>
+
+              <li class="stack-tile">
+                <svg class="tile-icon" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+                  <path d="M18 5L30 11.8V24.2L18 31L6 24.2V11.8L18 5Z" fill="var(--gold)" fill-opacity="0.1" stroke="currentColor" stroke-opacity="0.88" stroke-width="1.35" stroke-linejoin="round"/>
+                  <path d="M6 11.8L18 18.5L30 11.8M18 18.5V31" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round"/>
+                  <circle cx="11.5" cy="19.5" r="1" fill="currentColor"/>
+                  <circle cx="24.5" cy="19.5" r="1" fill="currentColor"/>
+                </svg>
+                <span class="tile-name">Корпуса</span>
+                <span class="tile-sub">Металл и 3D-печать</span>
+              </li>
+
+              <li class="stack-tile">
+                <svg class="tile-icon" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+                  <path d="M23.8 10.6C27.2 13.9 27.6 19.3 24.6 23.1C21.6 26.8 16.1 27.5 12.2 24.6C8.4 21.7 7.6 16.2 10.4 12.2L18 5.2" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="22.8" cy="10.2" r="2.2" fill="var(--gold)"/>
+                  <circle cx="18" cy="18.2" r="4" fill="var(--gold)" fill-opacity="0.16" stroke="var(--gold)" stroke-width="1.35"/>
+                </svg>
+                <span class="tile-name">PyTorch</span>
+                <span class="tile-sub">Обучение моделей</span>
+              </li>
+
+              <li class="stack-tile">
+                <svg class="tile-icon" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+                  <rect x="6.5" y="8" width="23" height="20" rx="3" fill="var(--gold)" fill-opacity="0.09" stroke="currentColor" stroke-opacity="0.85" stroke-width="1.35"/>
+                  <path d="M12 22V18M16 22V14M20 22V16M24 22V12.5" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="12" cy="14" r="1.2" fill="currentColor"/>
+                </svg>
+                <span class="tile-name">ONNX, TFLite Micro</span>
+                <span class="tile-sub">Формат и TinyML</span>
+              </li>
+
+              <li class="stack-tile">
+                <svg class="tile-icon" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+                  <path d="M7.5 7.5H28.5L18 18L28.5 28.5H7.5V7.5Z" fill="var(--gold)" fill-opacity="0.12" stroke="currentColor" stroke-opacity="0.9" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M7.5 18L18 7.5M7.5 28.5L18 18" stroke="var(--gold)" stroke-width="1.4" stroke-linejoin="round"/>
+                </svg>
+                <span class="tile-name">Android (Kotlin)</span>
+                <span class="tile-sub">Мобильное ПО, BLE</span>
+              </li>
+
+              <li class="stack-tile">
+                <svg class="tile-icon" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+                  <path d="M17.8 6.5C13.4 6.5 12 8.2 12 10.6V13.5H18V14.8H10.2C7.8 14.8 6.5 16.4 6.5 19.3C6.5 22.2 7.8 23.8 10.2 23.8H12.2V21.2C12.2 18.8 13.9 17 16.5 17H21.2C23.1 17 24.4 15.6 24.4 13.7V10.4C24.4 8.2 22.5 6.5 17.8 6.5Z" fill="var(--gold)" fill-opacity="0.16" stroke="var(--gold)" stroke-width="1.35" stroke-linejoin="round"/>
+                  <path d="M18.2 29.5C22.6 29.5 24 27.8 24 25.4V22.5H18V21.2H25.8C28.2 21.2 29.5 19.6 29.5 16.7C29.5 13.8 28.2 12.2 25.8 12.2H23.8V14.8C23.8 17.2 22.1 19 19.5 19H14.8C12.9 19 11.6 20.4 11.6 22.3V25.6C11.6 27.8 13.5 29.5 18.2 29.5Z" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-opacity="0.88" stroke-width="1.35" stroke-linejoin="round"/>
+                  <circle cx="15.2" cy="10" r="1.1" fill="var(--gold)"/>
+                  <circle cx="20.8" cy="26" r="1.1" fill="currentColor"/>
+                </svg>
+                <span class="tile-name">Python и Flask</span>
+                <span class="tile-sub">Локальное ПО, парсинг</span>
+              </li>
+
+              <li class="stack-tile">
+                <svg class="tile-icon" viewBox="0 0 36 36" width="36" height="36" fill="none" aria-hidden="true">
+                  <rect x="5" y="7" width="26" height="22" rx="2.5" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.88" stroke-width="1.35"/>
+                  <path d="M5 12.5H31" stroke="currentColor" stroke-opacity="0.28"/>
+                  <circle cx="8.8" cy="9.8" r="0.9" fill="var(--gold)"/>
+                  <circle cx="11.8" cy="9.8" r="0.9" fill="var(--gold)" fill-opacity="0.45"/>
+                  <path d="M13.5 17.5L10 20.8L13.5 24M22.5 17.5L26 20.8L22.5 24M19.3 16.5L16.7 25" stroke="var(--gold)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="tile-name">HTML, CSS, JS</span>
+                <span class="tile-sub">Сайты и каталоги</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="scope-shell">
+            <ul class="scope-list" aria-label="Инженерные направления работы">
+              <li class="scope-row" id="scope-mcu">
+                <h3>Встроенное ПО и микроконтроллеры</h3>
+                <div>
+                  <p>
+                    Встроенное программное обеспечение для ESP32 и STM32 разрабатываю на C и C++ с использованием ESP-IDF, STM32Cube HAL и FreeRTOS. Для простых задач и быстрых макетов использую Arduino-совместимые платы. Работаю с периферийными интерфейсами I2C, SPI и UART, промышленным физическим уровнем RS-485 и шиной CAN. Сетевой и беспроводной обмен строю через Wi-Fi, BLE и прикладной протокол MQTT, включая логику состояний и восстановление после ошибок связи.
+                  </p>
+                </div>
+              </li>
+
+              <li class="scope-row" id="scope-plc">
+                <h3>ПЛК и Modbus</h3>
+                <div>
+                  <p>
+                    Программирую промышленные логические контроллеры (ПЛК) и связываю модули ввода-вывода по протоколам Modbus RTU (поверх RS-485) и Modbus TCP (поверх TCP/IP) для климатических, инженерных и производственных узлов.
+                  </p>
+                </div>
+              </li>
+
+              <li class="scope-row" id="scope-ai">
+                <h3>Обучение нейросетей и TinyML</h3>
+                <div>
+                  <p>
+                    Обучаю нейросети на PyTorch для анализа звука, вибраций, телеметрии и других данных. Для ПК и одноплатных компьютеров при необходимости экспортирую модели в формат ONNX для запуска в совместимой среде исполнения. При переносе на микроконтроллеры проверяю поддерживаемые операции, объём весов, требования к рабочей памяти и задержку инференса; адаптирую и квантизую модель для TensorFlow Lite Micro, затем проверяю её работу на целевой плате.
+                  </p>
+                  <a class="card-link" href="#projects">
+                    <span>Стендовый макет на ESP32</span>
+                    <svg class="icon-inline" viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+                      <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </a>
+                </div>
+              </li>
+
+              <li class="scope-row" id="scope-enclosures">
+                <h3>Моделирование корпусов</h3>
+                <div>
+                  <p>
+                    Моделирую корпуса из листового металла и детали под 3D-печать для электронных узлов. Учитываю посадочные размеры и допуски, размещение плат, датчиков, разъёмов и кабелей, крепёж, доступ к обслуживанию, отвод тепла (где он требуется) и технологические ограничения гибки или печати. Само производство и разводку печатных плат не выполняю, на выходе передаю модель корпуса.
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture" aria-labelledby="architecture-title">
+      <div class="wrap architecture">
+        <div class="arch-copy">
+          <div class="section-rule">
+            <span>Архитектура</span>
+          </div>
+          <h2 id="architecture-title">Согласование механики, интерфейсов и ПО</h2>
+          <p>
+            Когда устройство разрабатывается целиком, электрические интерфейсы, механическую компоновку, точки крепления, питание и протокол обмена с приложением приходится согласовывать ещё до изготовления корпуса и монтажа электроники. Иначе после сборки макета всплывают несовпадения разъёмов, кабелей и команд управления.
+          </p>
+          <p>
+            На схеме справа показан функциональный контур такого устройства. В контроллере
+            выполняются логика управления, обработка сигналов, диагностика и, при необходимости,
+            инференс ML-модели. Через внешние интерфейсы данные и команды передаются
+            в мобильное приложение или локальную панель оператора.
+          </p>
+
+          <dl class="arch-list" aria-label="Варианты участия в проекте">
+            <div class="arch-list-row">
+              <dt>Отдельный узел</dt>
+              <dd>Прошивка, алгоритм ПЛК, модель корпуса, Android-клиент или панель</dd>
+            </div>
+            <div class="arch-list-row">
+              <dt>Интеграция</dt>
+              <dd>Подключение софта к существующему контроллеру и протоколу обмена</dd>
+            </div>
+            <div class="arch-list-row">
+              <dt>Прототип</dt>
+              <dd>Собранный стендовый макет с ПО для проверки технических гипотез</dd>
+            </div>
+          </dl>
+
+          <div class="section-cta">
+            <a class="btn btn--outline" href="#process">
+              <span>Этапы разработки</span>
+              <svg class="icon-inline" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="flow-shell">
+          <div class="flow">
+            <div class="flow-label">
+              <span>Функциональный контур</span>
+              <span>Типовая связь узлов</span>
+            </div>
+
+            <div class="flow-module">
+              <div class="flow-module-head">
+                <span>Узел управления</span>
+                <span>Внутри устройства</span>
+              </div>
+
+              <div class="flow-node">
+                <span class="icon" aria-hidden="true">IN</span>
+                <div>
+                  <b>Датчики и входные сигналы</b>
+                  <small>Данные периферии и модулей ввода-вывода по I2C, SPI и UART</small>
+                </div>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">↓</div>
+
+              <div class="flow-node dark">
+                <span class="icon" aria-hidden="true">MCU</span>
+                <div>
+                  <b>Контроллер (ESP32, STM32 или ПЛК)</b>
+                  <small>Обработка сигналов, логика состояний, контроль сбоев и ML-инференс внутри прошивки</small>
+                </div>
+              </div>
+              <div class="flow-arrow" aria-hidden="true">↓</div>
+
+              <div class="flow-node">
+                <span class="icon" aria-hidden="true">OUT</span>
+                <div>
+                  <b>Управляющие выходы</b>
+                  <small>Команды на исполнительные механизмы, релейные линии и внешние контроллеры</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="flow-ble">
+              <span class="flow-ble-tag"><span aria-hidden="true">⇄</span> Обмен</span>
+              <div>
+                <b>Интерфейсы и протоколы связи</b>
+                <small>RS-485 (Modbus RTU), CAN, TCP/IP (Modbus TCP, MQTT), Wi-Fi или BLE</small>
+              </div>
+            </div>
+
+            <div class="flow-arrow" aria-hidden="true">⇄</div>
+
+            <div class="flow-branches">
+              <div class="flow-branch">
+                <span class="flow-branch-tag">Мобильное ПО</span>
+                <b>Android (Kotlin)</b>
+                <small>Показания, команды, настройка параметров и диагностика по BLE или Wi-Fi</small>
+              </div>
+
+              <div class="flow-branch flow-branch--custom">
+                <span class="flow-branch-tag">Локальное ПО</span>
+                <b>Python и Flask</b>
+                <small>Панель оператора в локальной сети: мониторинг, регистрация событий и управление узлами</small>
+              </div>
+            </div>
+
+            <div class="flow-foot">
+              Конструкция корпуса и система питания прорабатываются как отдельные части устройства.
+              Каждый программный и аппаратный узел может разрабатываться независимо.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="process" aria-labelledby="process-title">
+      <div class="wrap split-section">
+        <div class="section-rail">
+          <div class="section-rule">
+            <span>Как я работаю</span>
+          </div>
+
+          <h2 id="process-title">От постановки задачи до испытаний</h2>
+          <p class="section-desc">
+            Сначала изучаю задачу, имеющееся оборудование и исходные требования.
+            Определяю состав работ, интерфейсы взаимодействия и критерии проверки.
+            Затем разрабатываю программные компоненты, при необходимости проектирую
+            корпусные детали и интегрирую решение с оборудованием. Готовый результат
+            проверяю на стенде или предоставленном образце.
+          </p>
+        </div>
+
+        <div>
+          <div class="spec-table-wrap">
+            <table class="spec-table">
+              <caption class="spec-caption">Этапы разработки</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Этап</th>
+                  <th scope="col">Что делаю</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">1.&nbsp;Постановка</th>
+                  <td>
+                    Изучаю требования, имеющееся оборудование и техническую документацию.
+                    Уточняю условия эксплуатации, доступные интерфейсы и ожидаемый результат.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">2.&nbsp;Архитектура</th>
+                  <td>
+                    Определяю состав системы, функции отдельных узлов и порядок их
+                    взаимодействия. Прорабатываю обмен данными между контроллерами,
+                    программными компонентами и внешним оборудованием, учитываю
+                    ограничения аппаратной платформы.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">3.&nbsp;Разработка</th>
+                  <td>
+                    Разрабатываю встроенное ПО, Android-приложения и локальные панели
+                    управления. Обучаю и адаптирую нейросетевые модели. При необходимости
+                    проектирую конструкции и 3D-модели корпусных деталей.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">4.&nbsp;Интеграция</th>
+                  <td>
+                    Интегрирую программные компоненты с оборудованием, настраиваю
+                    взаимодействие контроллеров, датчиков и исполнительных механизмов.
+                    Проверяю обмен данными и обработку ошибок при взаимодействии узлов.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">5.&nbsp;Испытания</th>
+                  <td>
+                    Проверяю работу системы на стенде или предоставленном образце
+                    оборудования. Тестирую рабочие режимы, обмен данными, поведение
+                    под нагрузкой и обработку ошибок. Фиксирую результаты и выявленные
+                    ограничения.
+                  </td>
+                </tr>
+                <tr>
+                  <th scope="row">6.&nbsp;Передача</th>
+                  <td>
+                    Передаю согласованный комплект материалов: исходный код, файлы
+                    программ для контроллеров, собранные приложения, 3D-модели корпусных
+                    деталей, инструкции по запуску и техническую документацию в объёме,
+                    предусмотренном договором.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="note-box">
+            Прототип позволяет проверить работоспособность технического решения:
+            обработку сигналов датчиков, управление исполнительными механизмами,
+            обмен данными, тайминги и использование памяти. Однако он не подтверждает
+            рыночный спрос, себестоимость серийного изделия или экономическую
+            целесообразность продукта: эти вопросы оцениваются отдельно.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="wrap split-section">
+        <div class="section-rail">
+          <div class="section-rule">
+            <span>Своя разработка</span>
+          </div>
+          <h2 id="projects-title">Детектор храпа для регулируемых кроватей</h2>
+          <p class="section-desc">
+            Собственная разработка встраиваемого узла для производителей умных и регулируемых кроватей. На стенде работает связка платы ESP32 с цифровым микрофоном INMP441.
+          </p>
+          <div class="rail-action">
+            <a class="btn btn--outline" href="#contact">
+              <span>Обсудить пилот</span>
+              <svg class="icon-inline" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="showcase-shell">
+          <div class="showcase-bento">
+            <article class="project-featured">
+              <div class="project-featured-media">
+                <img
+                  src="/assets/img/snore-detector-stand.webp"
+                  alt="Визуализация концепции детектора храпа: плата ESP32 с микрофоном INMP441, расчёт спектра и мобильный интерфейс"
+                  width="1280"
+                  height="720"
+                  loading="lazy"
+                  decoding="async"
+                >
+              </div>
+              <div class="project-featured-body">
+                <h3>Детектор храпа на ESP32</h3>
+                <p class="project-meta">Стендовый макет · пилот для производителей кроватей</p>
+                <p>
+                  Бытовая функция комфорта для автоматического подъёма изголовья (это не медицинский прибор). Аудиосигнал с цифрового микрофона INMP441 анализируется локально на ESP32 нейросетью, перенесённой на микроконтроллер в рамках подхода TinyML. Аудиозаписи не сохраняются, звук не передаётся во внешние сервисы. В прошивке заложен задел под стыковку с приводом кровати по BLE или через релейную развязку, для настроек и статуса написан черновой Android-клиент на Kotlin.
+                </p>
+                <p>
+                  На реальной кровати макет ещё не испытывался: протокол конкретного блока управления, питание и пороги проверяются в ходе пилота на образце производителя. Вариант на трёх микрофонах для двуспальных кроватей находится в разработке. Исходный код прошивки, обучающие выборки и веса модели не продаются и остаются закрытыми.
+                </p>
+                <ul class="tag-row" aria-label="Технологии проекта">
+                  <li>ESP32</li>
+                  <li>ESP-IDF</li>
+                  <li>TinyML</li>
+                  <li>INMP441</li>
+                  <li>Kotlin BLE</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="software" aria-labelledby="software-title">
+      <div class="wrap split-section">
+        <div class="section-rail">
+          <div class="section-rule">
+            <span>Программное обеспечение</span>
+          </div>
+          <h2 id="software-title">Интерфейсы управления и веб-разработка</h2>
+          <p class="section-desc">
+            Android-клиенты и локальные панели работают в связке с оборудованием. Парсеры и статические веб-проекты вынесены в отдельные задачи.
+          </p>
+        </div>
+
+        <div class="scope-shell">
+          <ul class="scope-list" aria-label="Прикладное и веб-ПО">
+            <li class="scope-row" id="scope-android">
+              <h3>Android-приложения на Kotlin</h3>
+              <div>
+                <p>
+                  Делаю нативные Android-приложения на Kotlin для работы с оборудованием: подключение по Bluetooth LE или Wi-Fi, отображение показаний датчиков, отправка команд, изменение параметров контроллеров, экраны настройки и диагностики.
+                </p>
+              </div>
+            </li>
+
+            <li class="scope-row" id="scope-flask">
+              <h3>Локальные панели на Python и Flask</h3>
+              <div>
+                <p>
+                  Разрабатываю прикладные веб-приложения на Python и Flask для мониторинга оборудования, конфигурирования, журналирования и диагностики. Если публичный хостинг не нужен, панель запускается прямо на компьютере или внутри локальной сети и сводит в одном окне несколько устройств.
+                </p>
+              </div>
+            </li>
+
+            <li class="scope-row" id="scope-parsers">
+              <h3>Парсеры открытых данных</h3>
+              <div>
+                <p>
+                  Пишу скрипты на Python для регулярного сбора, разбора и сохранения открытых данных в удобном для работы формате.
+                </p>
+              </div>
+            </li>
+
+            <li class="scope-row" id="scope-web">
+              <h3>Сайты, расчётные инструменты и автономные каталоги</h3>
+              <div>
+                <p>
+                  Отдельно делаю статические сайты, калькуляторы, подборщики, конфигураторы и автономные каталоги продукции на чистом HTML, CSS и JavaScript без тяжёлых фреймворков. Структуру и Schema.org готовлю под корректное чтение поисковыми системами, показатели LCP, INP и CLS проверяю после сборки.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="approach" aria-labelledby="approach-title">
+      <div class="wrap approach-grid">
+        <div class="approach-copy">
+          <div class="section-rule">
+            <span>Условия</span>
+          </div>
+          <h2 id="approach-title">Порядок участия и границы работы</h2>
+          <div class="prose">
+            <p>
+              Работаю по согласованному объёму и этапам. До старта фиксирую состав решения, интерфейсы, критерии проверки и условия передачи исходных материалов.
+            </p>
+            <p>
+              Срочные задачи без согласованных исходных данных и технических ограничений не принимаю. Расчёт веду официально с выдачей чека самозанятого.
+            </p>
+          </div>
+        </div>
+
+        <aside class="spec-panel" aria-labelledby="spec-heading">
+          <h3 id="spec-heading">Условия сотрудничества</h3>
+          <dl class="spec-list">
+            <div class="spec-row">
+              <dt>Оформление</dt>
+              <dd>Самозанятый (плательщик НПД), договор услуг или подряда с официальными чеками. ИНН предоставляется при заключении договора.</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Отладка и образцы</dt>
+              <dd>Программную часть отлаживаю удалённо. Порядок передачи и испытаний опытного образца согласуется отдельно.</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Формат участия</dt>
+              <dd>Отдельный программный или аппаратный узел, интеграция с существующим оборудованием или стендовый прототип.</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Вне профиля</dt>
+              <dd>Компьютерное зрение, разводка печатных плат, изготовление корпусов, серийный выпуск электроники, маркетплейсы и крупные корпоративные порталы.</dd>
+            </div>
+            <div class="spec-row">
+              <dt>Исходный код и модели</dt>
+              <dd>В заказной разработке передача исходников фиксируется в договоре до старта. У детектора храпа прошивка, выборки и веса закрыты.</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section section--tinted" id="faq" aria-labelledby="faq-title">
+      <div class="wrap split-section">
+        <div class="section-rail">
+          <div class="section-rule">
+            <span>Вопросы</span>
+          </div>
+          <h2 id="faq-title">Частые вопросы</h2>
+          <p class="section-desc">
+            О старте без готового ТЗ, заказе отдельного узла и границах по изготовлению корпусов и разводке плат.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" name="main-faq" open>
+            <summary class="faq-summary">Можно ли обратиться без готового технического задания?</summary>
+            <p class="faq-answer">
+              Да. Опишите задачу, имеющееся оборудование и ожидаемый результат: я помогу разобрать систему на узлы, согласовать интерфейсы и определить порядок проверки на стенде.
+            </p>
+          </details>
+
+          <details class="faq-item" name="main-faq">
+            <summary class="faq-summary">Обязательно ли заказывать систему целиком, или можно отдать один узел?</summary>
+            <p class="faq-answer">
+              Можно поручить отдельную задачу: встроенное ПО для ESP32 или STM32, программу для ПЛК по Modbus, модель корпуса, Android-клиент на Kotlin, локальную панель на Flask, парсер или статический сайт.
+            </p>
+          </details>
+
+          <details class="faq-item" name="main-faq">
+            <summary class="faq-summary">Вы занимаетесь изготовлением корпусов или разводкой печатных плат?</summary>
+            <p class="faq-answer">
+              Нет. Я разрабатываю встроенное ПО, программную часть и модели корпусов из листового металла и под 3D-печать. Разводку и изготовление плат, лазерную резку, гибку и 3D-печать выполняет заказчик или выбранный им подрядчик.
+            </p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-band" id="contact" aria-labelledby="contact-title">
+      <div class="contact-backdrop" aria-hidden="true">
+        <img
+          src="/assets/img/hardware-enclosure.webp"
+          alt=""
+          width="1280"
+          height="720"
+          loading="lazy"
+          decoding="async"
+        >
+      </div>
+
+      <div class="wrap contact-grid">
+        <div class="contact-copy">
+          <h2 id="contact-title">Контакты</h2>
+          <p>
+            Для предварительного обсуждения опишите задачу, имеющееся оборудование, нужные интерфейсы и ориентир по срокам. Отвечаю лично.
+          </p>
+          <div class="contact-cta">
+            <a class="btn btn--gold" href="https://t.me/LoftCreator" target="_blank" rel="noopener noreferrer">
+              <svg class="icon-inline" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M17.2 3.8L2.8 9.3L8.1 11.3L14.3 6.5L9.7 12.1L14.1 16.2L17.2 3.8Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+              </svg>
+              <span>Написать в Telegram</span>
+            </a>
+          </div>
+        </div>
+
+        <ul class="contact-links" aria-label="Ссылки и контакты">
+          <li>
+            <a href="https://t.me/LoftCreator" target="_blank" rel="noopener noreferrer" data-no-print-url>
+              <svg class="contact-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M17.2 3.8L2.8 9.3L8.1 11.3L14.3 6.5L9.7 12.1L14.1 16.2L17.2 3.8Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+              </svg>
+              <span>t.me/LoftCreator</span>
+            </a>
+          </li>
+          <li>
+            <a href="#process">
+              <svg class="contact-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M10 2.5L16.5 6.2V13.8L10 17.5L3.5 13.8V6.2L10 2.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+                <path d="M3.5 6.2L10 10L16.5 6.2M10 10V17.5" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/>
+              </svg>
+              <span>Этапы разработки</span>
+            </a>
+          </li>
+          <li>
+            <a href="#projects">
+              <svg class="contact-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <rect x="4" y="4" width="12" height="12" rx="1.5" stroke="currentColor" stroke-width="1.35"/>
+                <path d="M7.5 10H12.5M10 7.5V12.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+              </svg>
+              <span>Своя разработка: детектор храпа</span>
+            </a>
+          </li>
+          <li>
+            <a href="/privacy.html">
+              <svg class="contact-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+                <path d="M10 2.5L4 5.2V9.8C4 13.7 6.5 16.9 10 18C13.5 16.9 16 13.7 16 9.8V5.2L10 2.5Z" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+              </svg>
+              <span>Конфиденциальность и условия</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-row">
+        <div class="footer-brand">
+          <span>©&nbsp;2026 Гордеев Владимир Сергеевич, самозанятый (плательщик НПД) · г.&nbsp;Иваново. Статический сайт без форм и трекеров.</span>
+        </div>
+
+        <div class="footer-meta">
+          <span class="footer-rule" aria-hidden="true"></span>
+          <span>Встроенное ПО, ПЛК, TinyML, корпуса и прикладное ПО. Обновлено <time datetime="2026-12-30">30&nbsp;декабря 2026&nbsp;года</time>.</span>
+        </div>
+      </div>
+
+      <section class="footer-legal" aria-label="Правовое уведомление">
+        <p>
+          Материалы сайта носят справочно-информационный характер и не являются публичной офертой (ст.&nbsp;437 ГК&nbsp;РФ). Состав, сроки и стоимость работ или пилотных испытаний согласуются сторонами в индивидуальном договоре. Сайт не собирает персональные данные, не использует файлы cookie и счётчики посещаемости; внешние переходы (Telegram) регулируются правилами соответствующего сервиса. Подробнее — в документе <a href="/privacy.html">Конфиденциальность и условия использования сайта</a>.
+        </p>
+      </section>
+    </div>
+  </footer>
+
+  <dialog id="tg-leave-dialog" class="tg-dialog" aria-labelledby="tg-leave-title">
+    <div class="tg-dialog-body">
+      <p class="tg-dialog-kicker">Внешний переход</p>
+      <h2 id="tg-leave-title">Переход в мессенджер Telegram</h2>
+      <p>
+        Вы покидаете сайт <strong>vladimir-gordeev.ru</strong> и открываете внешний ресурс <code>t.me/LoftCreator</code>.
+      </p>
+      <div class="tg-dialog-actions">
+        <button
+          type="button"
+          class="btn btn--outline"
+          commandfor="tg-leave-dialog"
+          command="close"
+          data-tg-cancel
+        >Вернуться</button>
+        <a
+          id="tg-confirm-link"
+          class="btn btn--gold"
+          href="https://t.me/LoftCreator"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>Продолжить в Telegram</span>
+          <svg class="icon-inline" viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+            <path d="M4 10H16M11 5L16 10L11 15" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
