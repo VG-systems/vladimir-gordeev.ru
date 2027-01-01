@@ -1,6 +1,8 @@
 User-agent: *
 Allow: /
 
+Disallow: /privacy.html
+
 Clean-param: utm_source&utm_medium&utm_campaign&utm_term&utm_content /
 Clean-param: yclid&gclid&fbclid /
 
